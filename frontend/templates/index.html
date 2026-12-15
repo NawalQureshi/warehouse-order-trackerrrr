@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="stats">{% for s in statuses %}<a class="stat s-{{s}}" href="/?status={{s}}"><b>{{stats.get(s, 0)}}</b>{{s}}</a>{% endfor %}
+<a class="stat" href="/"><b>{{stats.get('Total', 0)}}</b>All orders</a></div>
+<section class="card"><form class="row"><label>Search<input name="search" value="{{q.search}}" placeholder="Customer, product or order ID"></label>
+<label>Status<select name="status"><option value="">All</option>{% for s in statuses %}<option {{'selected' if q.status==s}}>{{s}}</option>{% endfor %}</select></label>
+<button>Search</button><a class="btn ghost" href="/">Clear</a>
+{% if role in ['admin','staff'] %}<a class="btn" href="/orders/new" style="margin-left:auto">＋ New order</a>{% endif %}</form>
+<p class="count">{{total}} order(s)</p>
+<div class="scroll"><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Qty</th><th>Status</th><th>Updated</th><th></th></tr>
+{% for o in orders %}<tr><td>#{{o.orderId}}</td><td>{{o.customerName}}</td><td>{{o.product}}</td><td>{{o.quantity}}</td>
+<td><span class="badge s-{{o.status}}">{{o.status}}</span></td><td>{{o.updatedAt[:10]}}</td><td><a href="/orders/{{o.orderId}}">Open →</a></td></tr>
+{% else %}<tr><td colspan="7" class="empty">No orders found.</td></tr>{% endfor %}</table></div>
+<p class="pager">{% if q.page > 1 %}<a href="{{url_for('index', status=q.status, search=q.search, page=q.page-1)}}">← Previous</a>{% endif %}
+Page {{q.page}} of {{pages}}
+{% if q.page < pages %}<a href="{{url_for('index', status=q.status, search=q.search, page=q.page+1)}}">Next →</a>{% endif %}</p></section>{% endblock %}

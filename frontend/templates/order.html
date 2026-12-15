@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Order #{{o.orderId}} <span class="badge s-{{o.status}}">{{o.status}}</span></h2>
+<div class="row">{% if role in ['admin','staff'] %}<a class="btn ghost" href="/orders/{{o.orderId}}/edit">Edit</a>{% endif %}
+{% if role == 'admin' %}<form method="post" action="/orders/{{o.orderId}}/delete" data-confirm="Delete order {{o.orderId}}?"><button class="del">Delete</button></form>{% endif %}
+<a class="btn ghost" href="/">Back</a></div></div>
+<div class="facts"><div><small>Customer</small>{{o.customerName}}</div><div><small>Product</small>{{o.product}}</div>
+<div><small>Quantity</small>{{o.quantity}}</div><div><small>Address</small>{{o.address}}</div><div><small>Created</small>{{o.createdAt[:16]|replace('T',' ')}}</div></div></section>
+{% if role in ['admin','staff'] and nxt %}<section class="card"><h3>Update status</h3>
+<form method="post" action="/orders/{{o.orderId}}/status" class="row"><label>New status<select name="status">{% for s in nxt %}<option>{{s}}</option>{% endfor %}</select></label>
+<label>Note (required for Exception)<input name="note" maxlength="200"></label><button>Update</button></form></section>{% endif %}
+<section class="card"><h3>Timeline</h3><ol class="timeline">{% for h in o.history|reverse %}
+<li><span class="badge s-{{h.status}}">{{h.status}}</span> {{h.at[:16]|replace('T',' ')}} by <b>{{h.by}}</b>{% if h.note %}<br><small>{{h.note}}</small>{% endif %}</li>{% endfor %}</ol></section>{% endblock %}

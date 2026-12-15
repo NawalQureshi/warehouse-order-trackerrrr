@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<section class="card narrow"><h2>{{ 'Edit order #' ~ o.orderId if edit else 'New order' }}</h2>
+<form method="post" class="stack" novalidate>
+{% for key, label in [("customerName","Customer name"),("product","Product"),("quantity","Quantity (1-10000)"),("address","Delivery address")] %}
+<label>{{label}}<input name="{{key}}" value="{{o.get(key,'')}}"></label>{% endfor %}
+<p class="row"><button>Save order</button><a class="btn ghost" href="/">Cancel</a></p></form></section>{% endblock %}

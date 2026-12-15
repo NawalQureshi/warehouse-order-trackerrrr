@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Warehouse Order Tracker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><h1><a href="/">📦 Warehouse Order Tracker</a></h1>
+{% if username %}<span class="user">{{username}} <b class="role">{{role}}</b> <a href="/logout">Log out</a></span>{% endif %}</header>
+<main>{% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="msg {{cat}}" role="alert">{{msg}}</p>{% endfor %}
+<p id="loading" role="status" hidden>Working…</p>
+{% block body %}{% endblock %}</main>
+<script>
+document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => {
+  if (f.dataset.confirm && !confirm(f.dataset.confirm)) return e.preventDefault();
+  document.getElementById("loading").hidden = false;
+  setTimeout(() => document.querySelectorAll("button").forEach(b => b.disabled = true), 0);
+}));
+window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+</script></body></html>
